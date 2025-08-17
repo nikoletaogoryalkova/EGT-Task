@@ -1,0 +1,87 @@
+@use '../../styles/abstracts/variables'as *;
+@use '../../styles/abstracts/mixins'as *;
+
+.solution {
+    padding: $spacing-md;
+
+    @include respond-to(md) {
+        padding: 2rem 3rem;
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: 400;
+        font-size: $font-size-base;
+
+        @include respond-to(md) {
+            margin-bottom: $spacing-md;
+            font-size: $font-size-xl;
+        }
+    }
+
+    .imageSolutionContainer {
+        position: relative;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+            background-size: cover;
+
+            @include respond-to(md) {
+                height: 300px;
+            }
+
+            @include respond-to(lg) {
+                height: 400px;
+            }
+        }
+
+        .label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50%;
+            height: 30%;
+            border-top-right-radius: 100%;
+            background: rgba($color-blue, 0.8);
+            color: $color-white;
+            @include flex-center;
+
+            @include respond-to(md) {
+                width: 30%;
+                height: 40%;
+            }
+
+            @include respond-to(lg) {
+                width: 20%;
+                height: 50%;
+            }
+
+            h3 {
+                margin: 0;
+                font-size: $font-size-sm;
+
+                @include respond-to(md) {
+                    font-size: $font-size-lg;
+                }
+                @include respond-to(lg) {
+                    font-size: $font-size-xl;
+                }
+            }
+
+            p {
+                margin: 0;
+                font-size: $font-size-xs;
+
+                @include respond-to(md) {
+                    font-size: $font-size-base;
+                }
+                @include respond-to(lg) {
+                    font-size: $font-size-lg;
+                }
+            }
+        }
+    }
+}

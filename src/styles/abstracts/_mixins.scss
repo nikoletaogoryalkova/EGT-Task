@@ -1,0 +1,64 @@
+// Mobile-first media query mixin
+@mixin respond-to($breakpoint) {
+  @if $breakpoint==sm {
+    @media (min-width: 576px) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint==md {
+    @media (min-width: 768px){
+      @content;
+    }
+  }
+
+  @else if $breakpoint==lg {
+    @media (min-width: 992px) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint==xl {
+    @media (min-width: 1200px) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint==xxl {
+    @media (min-width: 1400px) {
+      @content;
+    }
+  }
+}
+
+// Flex center
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Flex between
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Flex around
+@mixin flex-around {
+  display: flex;
+  justify-content: space-around;
+}
+
+// Flex Columns
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// Grid Columns
+@mixin grid-column {
+display: grid;
+grid-template-columns: 1fr; 
+}

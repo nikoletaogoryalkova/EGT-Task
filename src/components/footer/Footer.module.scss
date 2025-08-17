@@ -1,0 +1,86 @@
+@use '../../styles/abstracts/variables'as *;
+@use '../../styles/abstracts/mixins'as *;
+
+footer {
+    background-color: $color-grey-bg;
+
+    .footerWrapper {
+        padding: $spacing-lg;
+        @include respond-to(md) {
+            padding: $spacing-lg 4rem $spacing-xl 4rem;
+        }
+    }
+
+    .footerNavContainer {
+        @include flex-between;
+        flex-wrap: wrap;
+        align-items: stretch;
+
+        .navItem {
+            display: none;
+            flex: 1;
+            min-width: 0;
+
+            span {
+                display: none;
+            }
+
+            &:nth-child(5) {
+                display: inline-block;
+                text-align: center;
+                width: 100%;
+            }
+
+            @include respond-to(md) {
+                display: block;
+
+                span {
+                    display: block;
+                    color: $color-dark-text;
+                    text-transform: uppercase;
+                    font-weight: 600;
+                }
+
+                &:nth-child(5) {
+                    border-left: 1px solid $color-dark;
+                    text-align: left;
+                    padding: 0 $spacing-sm;
+                }
+
+            }
+
+            ul li>a {
+                font-size: $font-size-sm;
+                color: $color-dark-grey;
+            }
+        }
+    }
+
+    .socialMedia {
+        @include flex-center;
+        gap: $spacing-xs;
+        margin: $spacing-md 0;
+
+        img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+        }
+
+        @include respond-to(md) {
+            display: none;
+        }
+    }
+
+    .copyRight {
+        background-color: $color-red;
+        text-align: center;
+        padding: $spacing-xs;
+
+        p {
+            color: $color-white;
+            font-weight: 300;
+            font-size: $font-size-xs;
+        }
+    }
+}

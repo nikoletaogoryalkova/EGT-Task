@@ -1,0 +1,29 @@
+[
+    {
+      "title": "News",
+      "src": "../public/assets/icons/news.svg",
+      "image": "https://picsum.photos/300/200?random=1",
+      "alt": "News",
+      "text": "EGT is expecting FADJA Colombia 2017",
+      "date": "April 4, 2017",
+      "description": "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,” ..."
+    },
+    {
+      "title": "Events",
+      "src": "../public/assets/icons/events.svg",
+      "image": "https://picsum.photos/300/200?random=2",
+      "alt": "Events",
+      "text": "Indian Gaming Show",
+      "date": "San Diego, April 10-13, 2017 Stand 1833",
+      "description": ""
+    },
+    {
+      "title": "Press Releases",
+      "src": "../public/assets/icons/release.svg",
+      "image": "https://picsum.photos/300/200?random=3",
+      "alt": "Press Releases",
+      "text": "True Leader accolade for Bulgarian firm",
+      "date": "February 10, 2017",
+      "description": "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, ..."
+    }
+  ]

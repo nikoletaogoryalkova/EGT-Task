@@ -1,0 +1,34 @@
+@use './abstracts/variables';
+@use './abstracts/mixins';
+@use './base/reset';
+
+
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --primary-color: #d52228;
+  --secondary-color: #1976ab;
+  --accent-color: #c2212e;
+  --border-color: #e0e0e0;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --transition-fast: 0.2s;
+  --transition-normal: 0.3s;
+  --transition-slow: 0.5s;
+}
+
+.dark-theme {
+  --bg-color: #1a1a1a;
+  --text-color: #f0f0f0;
+  --primary-color: #ff4757;
+  --secondary-color: #3742fa;
+  --accent-color: #ff3838;
+  --border-color: #2f3542;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}

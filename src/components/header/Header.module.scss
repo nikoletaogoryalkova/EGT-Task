@@ -1,0 +1,211 @@
+@use '../../styles/abstracts/variables'as *;
+@use '../../styles/abstracts/mixins'as *;
+
+.header {
+    background-color: $color-red;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    z-index: 9999;
+
+    img {
+        height: 40px;
+        width: auto;
+        filter: invert(1);
+        -webkit-filter: invert(1);
+    }
+
+    .navContainer {
+        @include flex-between;
+        width: 100%;
+        max-width: 1200px;
+        padding: 0 $spacing-md;
+        height: 70px;
+    }
+}
+
+
+// menu wrapper
+.navMenu {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: $color-grey-bg;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    z-index: 1000;
+    max-height: 0;
+
+    &.active {
+        overflow: visible;
+        opacity: 1;
+        visibility: visible;
+        max-height: 100vh;
+    }
+
+    // toggle button (hamburger / close)
+    .navToggle {
+        display: block;
+        position: fixed;
+        top: 0px;
+        right: 0px;
+        font-size: 3rem;
+        color: $color-white;
+        transition: background 0.3s ease;
+        z-index: 10001;
+
+        &.open {
+            background: $color-grey-bg;
+        }
+
+        .closeIcon {
+            color: $color-red;
+        }
+    }
+
+    .navListLeft,
+    .navListRight {
+        @include flex-column;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+    }
+
+    .navItem {
+        border-bottom: 1px solid $color-grey-bg;
+
+        .navLink {
+            @include flex-between;
+            padding: $spacing-sm $spacing-md;
+            font-size: 16px;
+            color: $color-dark;
+        }
+
+        .submenu {
+            display: none;
+            flex-direction: column;
+            background: $color-grey-bg;
+            padding-left: $spacing-md;
+
+            li .navLink {
+                font-size: 14px;
+                padding: $spacing-xs $spacing-md;
+            }
+        }
+
+        &.open .submenu {
+            display: flex;
+        }
+    }
+
+    .language {
+        @include flex-between;
+        gap: $spacing-xs;
+        padding: $spacing-sm $spacing-md;
+
+        div {
+            @include flex-between;
+            gap: $spacing-xs;
+        }
+
+        img {
+            width: 24px;
+            height: auto;
+        }
+    }
+}
+
+// Responsive
+@include respond-to(md) {
+    .navContainer {
+        @include flex-center;
+        position: relative;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 $spacing-md;
+        height: 70px;
+    }
+
+    .navMenu {
+        position: static;
+        background: transparent;
+        @include flex-between;
+        max-height: none;
+        opacity: 1;
+        width: 100%;
+        visibility: visible;
+
+        .navListLeft,
+        .navListRight {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .navToggle {
+            display: none;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .navListRight .navItem {
+            border-right: 1px solid $color-light-grey-bg;
+        }
+
+        .navItem {
+            border: none;
+
+            .navLink {
+                position: relative;
+                cursor: pointer;
+                padding: 0 $spacing-md;
+                color: $color-white;
+                font-size: $font-size-sm;
+
+
+                &:hover {
+                    color: $color-red;
+                    background: $color-grey-bg;
+                }
+
+                svg {
+                    display: none;
+                }
+            }
+
+            //Dropdown
+            .submenu {
+                top: 100%;
+                left: 0%;
+                background: $color-grey-bg;
+                min-width: 180px;
+                position: absolute;
+
+                li .navLink {
+                    color: $color-dark;
+                    padding: $spacing-sm $spacing-md;
+
+                    &:hover {
+                        color: $color-red;
+                    }
+                }
+            }
+
+            &:hover .submenu {
+                @include flex-column;
+            }
+        }
+
+        .language {
+            padding: 0 $spacing-md;
+            color: $color-white;
+
+            img {
+                filter: none;
+            }
+        }
+    }
+}

@@ -1,0 +1,69 @@
+@use '../../styles/abstracts/variables'as *;
+@use '../../styles/abstracts/mixins'as *;
+
+.product {
+    text-align: center;
+
+    @include respond-to(md) {
+        padding: 2rem 3rem;
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: 400;
+        font-size: $font-size-base;
+
+        @include respond-to(md) {
+            margin-bottom: $spacing-xs;
+            font-size: $font-size-xl;
+        }
+    }
+}
+
+.productCardWrapper {
+    @include grid-column;
+    gap: $spacing-md;
+    padding: $spacing-lg;
+
+    @include respond-to(md) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to(lg) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.productCard {
+    position: relative;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: auto;
+        max-height: 400px;
+        object-fit: cover;
+        display: block;
+
+        @include respond-to(md) {
+            height: 300px;
+        }
+
+        @include respond-to(lg) {
+            height: 400px;
+        }
+    }
+
+    .label {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40%;
+        height: 40%;
+        border-top-right-radius: 100%;
+        background: rgba($color-dark, 0.8);
+        @include flex-center;
+        color: $color-white;
+        font-weight: bold;
+    }
+}
